@@ -157,7 +157,16 @@ const recordKey=()=>index+'-'+diff,record=()=>prefs.records[recordKey()]||{score
 songs.forEach(s=>{s.image=new Image();s.image.src=s.art});
 function vol(){if(master)master.gain.setTargetAtTime(prefs.muted?0:prefs.volume/100,audio.currentTime,.018);
 $('sound').innerHTML=icon('M3 9h4l5-4v14l-5-4H3Z '+(prefs.muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q6 7 0 14'));$('sound').setAttribute('aria-label',prefs.muted?'开启声音':'静音')}
+// iPhone/iPad 上网页的 Web Audio 默认跟着静音开关走，开了静音模式就完全没声音（iOS 版 Chrome 也一样）。
+// 声明成 playback 后歌曲照常播放；不支持 audioSession 的旧版 iOS，在第一次点击时放一段无声音频来切换。
+function unmuteIOS(){
+ if(navigator.audioSession){try{navigator.audioSession.type='playback'}catch{}return}
+ if(unmuteIOS.done||!(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;
+ unmuteIOS.done=true;const el=document.createElement('audio');el.setAttribute('playsinline','');el.src='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';el.play().catch(()=>{unmuteIOS.done=false})
+}
+unmuteIOS();
 function unlock(){
+ unmuteIOS();
  if(!audio){audio=new AudioContext({latencyHint:'interactive'});master=audio.createGain();master.gain.value=0;master.connect(audio.destination);vol()}
  if(audio.state!=='running')return audio.resume();
 }

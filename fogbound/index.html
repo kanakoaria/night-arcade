@@ -1003,8 +1003,17 @@ function scheduleMusic(){
   if(++musicCursor===musicScore.events.length){musicCursor=0;musicOrigin+=musicScore.length}
  }
 }
+// iPhone/iPad 上网页的 Web Audio 默认跟着静音开关走，开了静音模式就完全没声音（iOS 版 Chrome 也一样）。
+// 声明成 playback 后歌曲照常播放；不支持 audioSession 的旧版 iOS，在第一次点击时放一段无声音频来切换。
+function unmuteIOS(){
+ if(navigator.audioSession){try{navigator.audioSession.type='playback'}catch{}return}
+ if(unmuteIOS.done||!(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;
+ unmuteIOS.done=true;const el=document.createElement('audio');el.setAttribute('playsinline','');el.src='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';el.play().catch(()=>{unmuteIOS.done=false})
+}
+unmuteIOS();
 function wake(){
  try{
+ unmuteIOS();
  if(!ac){
   ac=new (window.AudioContext||window.webkitAudioContext)();
   pianoOut=ac.createGain();musicBus=ac.createGain();fxBus=ac.createGain();master=ac.createGain();
