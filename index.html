@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜航游戏厅 · Night Arcade</title>
+<meta name="description" content="玩一首四轨音游《星律回响》，或独自或结伴挑战《雾港余生》。打开浏览器就能玩。">
+<meta name="theme-color" content="#0b0d17">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 14%,#212044 0,transparent 50%),radial-gradient(ellipse at 86% 64%,#281f23 0,transparent 48%),#090b15;color:#f9f8fc;font:16px system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:1220px;padding:0 4vw 28px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding:30px 0 24px;border-bottom:1px solid #ffffff22}
+header b{font:italic 900 21px Arial;letter-spacing:-.5px}
+header i{color:#83f5df;font-size:22px;margin-right:10px}
+a{color:inherit;text-decoration:none}header a,footer{font-size:13px;color:#c2c1d6}
+header a:hover,footer a:hover{text-decoration:underline;color:white}
+h1{margin:37px 0 27px;font-size:clamp(32px,4.5vw,62px);letter-spacing:2px;line-height:1.2}
+section{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+article{border-radius:23px;border:1px solid #ffffff22;overflow:hidden;background:#141524;box-shadow:0 18px 45px #0002;--accent:#83f5df;transition:.24s}
+article:last-child{--accent:#ffb86c;background:#1b1a20}
+article:hover{transform:translateY(-3px);border-color:var(--accent)}
+.hero{display:block;aspect-ratio:1.84;position:relative;overflow:hidden;background:#121525}
+img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cast{display:flex;gap:4px;transform:skew(-11deg);position:absolute;inset:0 -8%}
+.cast div{overflow:hidden;flex:1;position:relative}
+.cast img{width:185%;left:-42%;transform:skew(11deg);object-position:51% 50%}
+.cast div:first-child img{left:-12%;object-position:43% 50%}.cast div:nth-child(2) img{object-position:61% 50%}
+.cast div:nth-child(3) img{object-position:56% 50%}
+.cast div:nth-child(4) img{object-position:43% 50%}
+.cast div:nth-child(5) img{object-position:68% 50%}
+.cast div:nth-child(6) img{left:-72%;object-position:60% 50%}
+.info{padding:24px 26px 25px}
+small{font:bold 12px Arial;letter-spacing:2px;color:var(--accent)}
+h2{font-size:30px;margin:5px 0}
+p{margin:10px 0 24px;line-height:1.7;color:#cac9d9;min-height:3.4em}
+.play{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent);color:#0a101e;border-radius:12px;font-size:17px;font-weight:bold;padding:14px 20px;flex:1}
+.play:hover{filter:brightness(1.14)}
+.duo{color:var(--accent);border:1px solid #ffb86c77;background:none}
+.duo:hover{background:#ffb86c14}
+footer{padding:26px 0;flex-wrap:wrap;line-height:1.7}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:20px}main{max-width:570px;padding:0 17px}header{padding:21px 0}h1{margin:24px 0}.info{padding:18px}h2{font-size:25px}p{margin:6px 0 17px;min-height:0;font-size:14px}.play{padding:12px;font-size:15px}.row{gap:10px}footer{font-size:12px}header b{font-size:17px}}
+</style></head>
+<body><main><header><b><i>✦</i>NIGHT ARCADE</b><a href="https://github.com/kanakoaria/night-arcade">GitHub ↗</a></header>
+<h1>夜航游戏厅</h1>
+<section>
+<article><a class="hero" href="./pulse-six/" aria-label="进入星律回响"><div class="cast">
+<div><img src="pulse-six/assets/Claude.webp" alt=""></div><div><img src="pulse-six/assets/DeepSeek.webp" alt=""></div><div><img src="pulse-six/assets/Gemini.webp" alt=""></div><div><img src="pulse-six/assets/GPT.webp" alt=""></div><div><img src="pulse-six/assets/Kimi.webp" alt=""></div><div><img src="pulse-six/assets/Grok.webp" alt=""></div></div></a>
+<div class="info"><small>PULSE SIX　/　四轨音游</small><h2>星律回响</h2>
+<p>六位角色，六首原创曲，十八张谱面。用 D、F、J、K 或轻触轨道，跟着节奏打出全连。</p>
+<a class="play" href="./pulse-six/">选曲演奏 <span>→</span></a></div></article>
+<article><a class="hero" href="./fogbound/" aria-label="进入雾港余生"><img src="harbor.png" alt="雾港街区的生存游戏实景"></a>
+<div class="info"><small>FOGBOUND　/　像素生存</small><h2>雾港余生</h2>
+<p>在雾港搜寻物资，集齐零件修好电台，等船来接你。也可以和朋友一起进入双人版，创建房间并分享房间码。</p>
+<div class="row"><a class="play" href="./fogbound/">单人生存 <span>→</span></a><a class="play duo" href="https://fogbound-duo-7w3k.effortlessstoat16.chatgpt.site/">双人联机版 <span>↗</span></a></div></div></article>
+</section>
+<footer><span>支持键盘与触屏。单人进度和音游成绩保存在当前浏览器。</span><span>双人联机版将前往独立服务</span></footer>
+</main></body></html>
+
+
