@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;--gold:#f4d8a7;--border:#c2d3ed29}
+body{margin:0 auto;padding:0 24px;max-width:1200px;color:#faf7ed;background:radial-gradient(ellipse 75% 34% at 40% 0%,#172636,transparent),#090e19;font:16px/1.5 system-ui,"Microsoft Yahei",sans-serif}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button{color:inherit;cursor:pointer;font:inherit}
+header,footer,.logo,#share,.rule,b{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}
+header{padding:24px 0}header svg,small{color:var(--gold)}
+h1{font:600 22px/1.15 var(--serif);letter-spacing:3px}h1 small{display:block;font:10px Georgia;letter-spacing:3px;margin-top:6px}
+#share{background:#ffffff06;border:1px solid #eddbaf52;padding:10px 17px;border-radius:32px;font-size:14px;gap:9px}
+#share:hover,.duo:hover{background:#ffffff17}
+.feature,article{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;border:1px solid var(--border);box-shadow:0 9px 35px #0002;transition:.25s}
+.feature{display:block;background:#173343 url('tide/art/tide.webp') 50% 38%/cover;min-height:360px;padding:45px 5%;border-color:#e4cf9b60}
+.feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041221f2,#0418239c 36%,transparent 76%),linear-gradient(0deg,#0613239c,transparent 60%);z-index:-2}
+.ilan{position:absolute;bottom:0;right:13%;height:92%;aspect-ratio:420/444;background:url('tide/art/ilanAct.webp') left top/422.38% 200% no-repeat;z-index:-1;filter:drop-shadow(0 10px 14px #031521aa);transition:transform .6s}
+.feature:hover .ilan{transform:translateX(6px)}
+.feature small,article small{font-weight:600;letter-spacing:2px;font-size:13px}
+.feature h2{font:600 clamp(46px,6vw,72px)/1.25 var(--serif);margin:12px 0;letter-spacing:.08em;text-shadow:0 3px 17px #04102060}
+p{line-height:1.8;color:#d2dce3;font-size:15px}
+.feature b{display:inline-flex;background:var(--gold);color:#141d26;border-radius:8px;margin-top:28px;padding:12px 24px;gap:27px}
+b span{font:22px/1 Arial;transition:transform .2s}a:hover b span{transform:translateX(4px)}
+.rule{margin:32px 0 19px;gap:18px}.rule h2{font:600 23px var(--serif);letter-spacing:3px}.rule i{height:1px;flex:1;background:var(--border)}.rule small,footer{color:#a0afc3;font-size:13px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{background:#111a29;--accent:#eac996}article>a:first-child{display:block;height:100%}
+article:hover,.feature:hover{border-color:var(--accent,var(--gold));transform:translateY(-2px)}
+.art{position:relative;overflow:hidden;aspect-ratio:2.77;background-size:cover;background-position:center}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a29,transparent 22%);pointer-events:none}
+.patrol .art{background-image:linear-gradient(0deg,#110d2b7d,#05052729),url('patrol/art/abbey.webp')}
+.patrol i{position:absolute;left:50%;top:-5%;width:46%;aspect-ratio:1;background:url('patrol/art/souls.webp') 0 0/300% 200%;filter:drop-shadow(0 0 14px #29193f9e);transform:translateX(-50%);z-index:1}
+.patrol i:first-child,.patrol i:last-child{width:39%;top:8%;left:22%;background-position:100% 0;z-index:0}
+.patrol i:last-child{left:78%;background-position:100% 100%}
+.astra{--accent:#9ed6ff}.astra .art{background-image:url('astra/battle.jpg');background-position:50% 22%;background-size:103%}
+.pulse{--accent:#d1b6ff}.cast{display:flex;gap:3px;transform:skew(-10deg);position:absolute;inset:0 -7%}
+.cast i{overflow:hidden;flex:1;position:relative}.cast img{position:absolute;transform:skew(10deg);width:190%;height:100%;object-fit:cover;left:-45%;object-position:center 37%}.cast i:first-child img{left:-18%}.cast i:last-child img{left:-69%}
+.fog{--accent:#a5e9d6}.fog .art{background-image:url('harbor.png')}
+.info{padding:12px 25px 24px}article small,article b,.duo{color:var(--accent)}
+h3{font:600 28px var(--serif);letter-spacing:1px;margin:7px 0}h3 span{font-size:20px}
+.info p{color:#b9c5d6;font-size:14px;margin:8px 0 22px}
+.duo{position:absolute;bottom:16px;right:22px;border:1px solid #a5e9d66e;padding:8px 12px;font-size:14px;border-radius:6px}
+footer{border-top:1px solid var(--border);margin-top:36px;padding:22px 0 40px;flex-wrap:wrap}footer a{color:#e3e6ef}
+@media(max-width:780px){
+body{padding:0 16px}section{grid-template-columns:1fr;gap:17px}.ilan{height:78%;right:2%}.feature{padding:33px 24px;min-height:305px}.info{padding:12px 19px 22px}
+}
+@media(max-width:560px){
+header{padding:19px 0}.logo{gap:7px}.logo svg{width:31px}h1{font-size:18px;letter-spacing:2px}h1 small{font-size:8px;letter-spacing:2px}#share{padding:9px 12px;font-size:12px;gap:5px}
+.feature{padding:24px 18px 22px;min-height:317px;background-position:58% 48%}
+.feature h2{font-size:clamp(32px,10vw,46px);letter-spacing:.03em}.feature p{max-width:53%;font-size:13px;line-height:1.8}.feature b{font-size:14px;padding:11px 14px;gap:9px;margin-top:19px}
+.ilan{width:min(60%,245px);height:auto;right:-7%;bottom:4%}.rule{margin:25px 0 15px;gap:10px}.rule small{font-size:11px}.rule h2{font-size:20px}
+.art{aspect-ratio:2.2}.info p{margin-bottom:17px}h3{font-size:25px}.duo{right:14px}.patrol i{top:3%}.patrol i:first-child,.patrol i:last-child{top:14%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮钟遗誓 · The Drowned Hours</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="world" aria-label="潮钟遗誓 横版冒险"></canvas>
+<div id="top"><button data-act="music" title="声音设置">♫</button><button data-act="guide" title="操作指南">?</button><button data-act="atlas" class="ingame">地图</button><button data-act="gear" class="ingame">契约</button><button data-act="pause" class="ingame" aria-label="暂停">Ⅱ</button></div>
+<main id="title">
+<div class="sigil"><i></i><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="32" stroke-dasharray="1 4"/><path d="M50 1L56 39 92 50 56 57 50 99 44 57 8 50 44 39Z"/><path d="M25 64Q41 59 39 40Q50 21 61 40Q59 59 75 64Z M46 68Q50 76 54 68" fill="#192c32"/></svg><i></i></div>
+<h1>潮钟遗誓</h1><div class="en">THE DROWNED HOURS</div>
+<div id="menu"><button id="continue" hidden>继续旅程</button><button id="new" disabled>潮音渐近…</button><button data-act="guide">操作指南</button><button data-act="music">声音设置</button></div><a class="returnLink" href="../">←　夜航游戏厅</a>
+</main>
+<div id="touch"><div class="walk"><button data-btn="left">◀</button><button data-btn="right">▶</button></div>
+<div class="skill"><button data-btn="swap">切换</button><button data-btn="heal">治愈</button><button data-btn="spirit">召唤</button><button data-btn="dash">闪避</button><button data-btn="jump">跳跃</button><button data-btn="attack">斩击</button></div>
+<button id="use" data-btn="use">调查</button></div>
+<div id="toast" role="status"></div><dialog id="modal"></dialog>
+<script src="foley.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="draw.js"></script><script src="sound.js"></script><script src="ui.js"></script>
+</body></html>

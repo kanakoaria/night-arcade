@@ -1,11 +1,26 @@
 # 夜航游戏厅 · Night Arcade
 
-[打开游戏厅](https://kanakoaria.github.io/night-arcade/)
+[打开游戏厅](https://kanakoaria.github.io/night-arcade/) · 电脑和手机浏览器均可游玩。点击右上角「分享游戏厅」即可把入口发给朋友。
 
-- [星律回响 · Pulse Six](https://kanakoaria.github.io/night-arcade/pulse-six/) — 六首原创曲与一首特别收录曲、三档难度，使用 D、F、J、K 或触摸四条轨道。空格暂停。
-- [雾港余生 · Fogbound](https://kanakoaria.github.io/night-arcade/fogbound/) — 搜集零件，修好电台，撤离雾港。支持键盘与触控，单人进度保存在当前浏览器。
-- [雾港余生 · 双人联机版](https://fogbound-duo-7w3k.effortlessstoat16.chatgpt.site/) — 在独立服务中选择「双人联机」，创建房间并将邀请链接或房间码发给队友。
+| 游戏 | 玩法 | 电脑操作 |
+| --- | --- | --- |
+| [潮钟遗誓](https://kanakoaria.github.io/night-arcade/tide/) | 在十二个区域收集遗书，挑战四位首领 | A、D 移动，空格跳跃，J 连斩，K 闪避，L 召唤，E 互动 |
+| [零点巡夜 · 月蚀之章](https://kanakoaria.github.io/night-arcade/patrol/) | 六名守夜人，三座圣域，自动攻击 | WASD 移动，空格冲刺，E 释放绝技 |
+| [星轨弹射](https://kanakoaria.github.io/night-arcade/astra/) | 编队、弹射、改装，守住五片星域 | 鼠标拖动瞄准，松开发射，空格加速 |
+| [星律回响](https://kanakoaria.github.io/night-arcade/pulse-six/) | 四轨音游，七首曲目，三档难度 | D、F、J、K 打击，空格暂停 |
+| [雾港余生](https://kanakoaria.github.io/night-arcade/fogbound/) | 搜集零件修好电台，等待救援 | 进入游戏后查看操作指南 |
 
-本站使用相对路径，可直接部署到 GitHub Pages。开发时在仓库根目录运行 `python -m http.server 8080`，浏览器打开 `http://localhost:8080/`。特别收录曲为未来古代楽団《忘れじの言の葉》（Instrumental）。[直接选曲](https://kanakoaria.github.io/night-arcade/pulse-six/#kotonoha)。音游在试听或开始演奏时加载对应歌曲。
+[雾港余生双人联机版](https://fogbound-duo-7w3k.effortlessstoat16.chatgpt.site/) 使用独立服务。选择「双人联机」，创建房间，把邀请链接或房间码发给朋友。
 
-本项目为非官方创作。角色插画根据提供的 AI 拟人参考图生成。雾港余生内的钢琴曲改编自埃里克·萨蒂《第一号格诺西安舞曲》。
+## 游玩提示
+
+- 手机游玩《潮钟遗誓》时建议横屏。点击页面开始后启用声音。
+- 单人进度和成绩保存在当前浏览器。更换设备或清除站点数据后可能无法继续。
+- 《潮钟遗誓》和《零点巡夜》按场景播放配乐节选。网页版保留完整游戏流程，不包含整张专辑下载或整曲音乐厅。
+- [直接进入《星律回响》特别收录曲](https://kanakoaria.github.io/night-arcade/pulse-six/#kotonoha)。
+
+## 开发与素材
+
+站点使用相对路径。可在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。《星轨弹射》复用 pulse-six/assets 下的角色插画，部署时请保留目录结构。
+
+本项目为非官方创作。角色插画依据提供的拟人参考图制作。部分碰撞与脚步声音使用 [Kenney Impact Sounds](https://kenney.nl/assets/impact-sounds) 的 CC0 采样。配乐节选来自 Aimer、EGOIST、ENDER LILIES OST、Mili 等，音游特别收录曲为未来古代楽団《忘れじの言の葉》（Instrumental）。雾港余生内的钢琴曲改编自埃里克·萨蒂《第一号格诺西安舞曲》。

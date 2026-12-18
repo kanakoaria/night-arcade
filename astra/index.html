@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e22">
+<title>星轨弹射 · ASTRA RICOCHET</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="hangar">
+ <header><a class="flag" href="../" title="返回夜航游戏厅" style="color:inherit;text-decoration:none"><span data-i="emblem"></span> 游戏厅 <b>/</b> <small>NIGHT ARCADE</small></a><div class="tools"><button class="audio" aria-label="音效"></button><button class="help" aria-label="玩法"><span data-i="help"></span><span>玩法</span></button></div></header>
+ <section id="lobby">
+  <div class="lockup"><span class="bigstar" data-i="emblem"></span><h1>星轨<em>弹射</em></h1></div>
+  <div class="subtitle"><i></i>ASTRA RICOCHET<i></i></div>
+  <div class="recruit"><span>出击编队 <strong id="amount"></strong></span><small>挑选三名领航员，守住五片星域</small><span id="high"></span></div>
+  <div id="roster"></div>
+  <div id="launch"><button id="begin" class="gold"></button><button id="resume" class="blue" hidden></button></div>
+ </section>
+ <div class="endcap"><i></i><span data-i="star"></span><i></i></div>
+</main>
+<main id="battle" hidden>
+ <aside id="info">
+  <div class="wordmark"><span data-i="emblem"></span> 星轨<em>弹射</em></div>
+  <div class="mission">
+   <div class="micro" id="chapter"></div>
+   <h2 id="location"></h2>
+   <div id="route"></div>
+  </div>
+  <div class="gauges">
+   <div class="hpRow"><span data-i="shield"></span><span class="desk">星舰耐久</span><b id="hp"></b></div>
+   <div id="hearts"></div>
+   <div class="scoreRow"><span class="micro">SCORE</span><b id="score"></b></div>
+  </div>
+  <div class="extras"><span class="micro">星舰改装</span><div id="relics"></div></div>
+  <div class="tools"><button class="audio" aria-label="音效"></button><button class="help" aria-label="玩法"><span data-i="help"></span></button><button class="pause" aria-label="暂停"><span data-i="pause"></span></button></div>
+ </aside>
+ <section id="arena">
+  <canvas id="field" width="960" height="1344" tabindex="0" aria-label="瞄准后松开发射，也可按左右键瞄准，空格发射"></canvas>
+  <div id="cut"><img alt=""><div><strong></strong><small></small></div></div>
+  <div id="notice" role="status"></div>
+  <button id="rush" hidden>加速 <span data-i="fast"></span></button>
+ </section>
+ <aside id="crew">
+  <div class="micro head"><span>当前领航员</span><span id="turn"></span></div>
+  <div id="portrait"></div>
+  <div id="ability"></div>
+  <div id="team"></div>
+  <div id="hint"></div>
+ </aside>
+</main>
+<dialog id="panel"></dialog>
+<script src="game.js"></script>
+</body></html>

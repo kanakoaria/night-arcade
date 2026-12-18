@@ -1,58 +1,43 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜航游戏厅 · Night Arcade</title>
-<meta name="description" content="玩一首四轨音游《星律回响》，或独自或结伴挑战《雾港余生》。打开浏览器就能玩。">
-<meta name="theme-color" content="#0b0d17">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 14%,#212044 0,transparent 50%),radial-gradient(ellipse at 86% 64%,#281f23 0,transparent 48%),#090b15;color:#f9f8fc;font:16px system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
-main{max-width:1220px;padding:0 4vw 28px;margin:auto}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
-header{padding:30px 0 24px;border-bottom:1px solid #ffffff22}
-header b{font:italic 900 21px Arial;letter-spacing:-.5px}
-header i{color:#83f5df;font-size:22px;margin-right:10px}
-a{color:inherit;text-decoration:none}header a,footer{font-size:13px;color:#c2c1d6}
-header a:hover,footer a:hover{text-decoration:underline;color:white}
-h1{margin:37px 0 27px;font-size:clamp(32px,4.5vw,62px);letter-spacing:2px;line-height:1.2}
-section{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-article{border-radius:23px;border:1px solid #ffffff22;overflow:hidden;background:#141524;box-shadow:0 18px 45px #0002;--accent:#83f5df;transition:.24s}
-article:last-child{--accent:#ffb86c;background:#1b1a20}
-article:hover{transform:translateY(-3px);border-color:var(--accent)}
-.hero{display:block;aspect-ratio:1.84;position:relative;overflow:hidden;background:#121525}
-img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.cast{display:flex;gap:4px;transform:skew(-11deg);position:absolute;inset:0 -8%}
-.cast div{overflow:hidden;flex:1;position:relative}
-.cast img{width:185%;left:-42%;transform:skew(11deg);object-position:51% 50%}
-.cast div:first-child img{left:-12%;object-position:43% 50%}.cast div:nth-child(2) img{object-position:61% 50%}
-.cast div:nth-child(3) img{object-position:56% 50%}
-.cast div:nth-child(4) img{object-position:43% 50%}
-.cast div:nth-child(5) img{object-position:68% 50%}
-.cast div:nth-child(6) img{left:-72%;object-position:60% 50%}
-.info{padding:24px 26px 25px}
-small{font:bold 12px Arial;letter-spacing:2px;color:var(--accent)}
-h2{font-size:30px;margin:5px 0}
-p{margin:10px 0 24px;line-height:1.7;color:#cac9d9;min-height:3.4em}
-.play{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent);color:#0a101e;border-radius:12px;font-size:17px;font-weight:bold;padding:14px 20px;flex:1}
-.play:hover{filter:brightness(1.14)}
-.duo{color:var(--accent);border:1px solid #ffb86c77;background:none}
-.duo:hover{background:#ffb86c14}
-footer{padding:26px 0;flex-wrap:wrap;line-height:1.7}
-@media(max-width:760px){section{grid-template-columns:1fr;gap:20px}main{max-width:570px;padding:0 17px}header{padding:21px 0}h1{margin:24px 0}.info{padding:18px}h2{font-size:25px}p{margin:6px 0 17px;min-height:0;font-size:14px}.play{padding:12px;font-size:15px}.row{gap:10px}footer{font-size:12px}header b{font-size:17px}}
-</style></head>
-<body><main><header><b><i>✦</i>NIGHT ARCADE</b><a href="https://github.com/kanakoaria/night-arcade">GitHub ↗</a></header>
-<h1>夜航游戏厅</h1>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜航游戏厅 · Night Arcade</title>
+<meta name="description" content="潮钟遗誓、零点巡夜、星轨弹射、星律回响和雾港余生。五款网页游戏，支持电脑和手机。">
+<meta name="theme-color" content="#0a101c">
+<meta property="og:title" content="夜航游戏厅 · Night Arcade">
+<meta property="og:description" content="五款游戏，打开就能玩。约上朋友去雾港求生，或独自闯入潮水淹没的钟塔。">
+<meta property="og:image" content="https://kanakoaria.github.io/night-arcade/tide/art/tide.webp">
+<link rel="stylesheet" href="hall.css">
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M11 11 37 37M11 37 37 11M24 1 28 20 47 24 28 28 24 47 20 28 1 24 20 20Z" fill="#0c1627"/><path d="M24 10 26 22 38 24 26 26 24 38 22 26 10 24 22 22Z" fill="currentColor"/></svg><h1>夜航游戏厅<small>NIGHT ARCADE</small></h1></div>
+<button id="share"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/></svg><span aria-live="polite">分享游戏厅</span></button></header>
+<main>
+<a class="feature" href="./tide/"><i class="ilan" aria-hidden="true"></i>
+<div><small>✦　横版动作冒险</small><h2>潮钟遗誓</h2>
+<p>循着钟声穿过沉没的圣城，寻找六封遗书。<br>最后一声钟响，由你决定。</p>
+<b>开始旅程 <span>→</span></b></div></a>
+<div class="rule"><h2>更多游戏</h2><i></i><small>键盘与触屏均可游玩</small></div>
 <section>
-<article><a class="hero" href="./pulse-six/" aria-label="进入星律回响"><div class="cast">
-<div><img src="pulse-six/assets/Claude.webp" alt=""></div><div><img src="pulse-six/assets/DeepSeek.webp" alt=""></div><div><img src="pulse-six/assets/Gemini.webp" alt=""></div><div><img src="pulse-six/assets/GPT.webp" alt=""></div><div><img src="pulse-six/assets/Kimi.webp" alt=""></div><div><img src="pulse-six/assets/Grok.webp" alt=""></div></div></a>
-<div class="info"><small>PULSE SIX　/　四轨音游</small><h2>星律回响</h2>
-<p>六位角色，七首曲目，二十一张谱面。用 D、F、J、K 或轻触轨道，跟着节奏打出全连。</p>
-<a class="play" href="./pulse-six/">选曲演奏 <span>→</span></a></div></article>
-<article><a class="hero" href="./fogbound/" aria-label="进入雾港余生"><img src="harbor.png" alt="雾港街区的生存游戏实景"></a>
-<div class="info"><small>FOGBOUND　/　像素生存</small><h2>雾港余生</h2>
-<p>在雾港搜寻物资，集齐零件修好电台，等船来接你。也可以和朋友一起进入双人版，创建房间并分享房间码。</p>
-<div class="row"><a class="play" href="./fogbound/">单人生存 <span>→</span></a><a class="play duo" href="https://fogbound-duo-7w3k.effortlessstoat16.chatgpt.site/">双人联机版 <span>↗</span></a></div></div></article>
+<article class="patrol"><a href="./patrol/"><div class="art"><i></i><i></i><i></i></div><div class="info"><small>弹幕生存</small><h3>零点巡夜<span> · 月蚀之章</span></h3><p>在红环合拢前冲刺，招募搭档，守住三座圣域。</p><b>开始巡夜 <span>→</span></b></div></a></article>
+<article class="astra"><a href="./astra/"><div class="art"></div><div class="info"><small>回合弹射</small><h3>星轨弹射</h3><p>选出三名领航员，拉线瞄准，借反弹击穿敌舰。</p><b>编队出击 <span>→</span></b></div></a></article>
+<article class="pulse"><a href="./pulse-six/"><div class="art"><div class="cast"><i><img loading="lazy" src="pulse-six/assets/Claude.webp" alt=""></i><i><img loading="lazy" src="pulse-six/assets/DeepSeek.webp" alt=""></i><i><img loading="lazy" src="pulse-six/assets/Gemini.webp" alt=""></i><i><img loading="lazy" src="pulse-six/assets/GPT.webp" alt=""></i><i><img loading="lazy" src="pulse-six/assets/Kimi.webp" alt=""></i><i><img loading="lazy" src="pulse-six/assets/Grok.webp" alt=""></i></div></div><div class="info"><small>四轨音游</small><h3>星律回响</h3><p>七首曲目，三档难度。按下 D、F、J、K 或轻触轨道。</p><b>选曲演奏 <span>→</span></b></div></a></article>
+<article class="fog"><a href="./fogbound/"><div class="art"></div><div class="info"><small>像素生存</small><h3>雾港余生</h3><p>找齐零件修好电台，等船来接你。双人版可分享房间码。</p><b>单人生存 <span>→</span></b></div></a><a class="duo" href="https://fogbound-duo-7w3k.effortlessstoat16.chatgpt.site/">双人联机版 ↗</a></article>
 </section>
-<footer><span>支持键盘与触屏。单人进度和音游成绩保存在当前浏览器。</span><span>双人联机版将前往独立服务</span></footer>
-</main></body></html>
-
-
+</main>
+<footer><span>进度和战绩保存在当前浏览器，双人联机版使用独立服务。</span><a href="https://github.com/kanakoaria/night-arcade">GitHub ↗</a></footer>
+<script>
+const share=document.getElementById('share');
+share.onclick=async()=>{
+ const url=new URL('./',location.href).href;
+ try{
+  if(navigator.share){await navigator.share({title:'夜航游戏厅',url});return}
+  await navigator.clipboard.writeText(url);
+  share.lastElementChild.textContent='链接已复制';
+  setTimeout(()=>share.lastElementChild.textContent='分享游戏厅',2200)
+ }catch(e){if(e.name!=='AbortError')prompt('复制游戏厅链接',url)}
+};
+</script>
+</body></html>

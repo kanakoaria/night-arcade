@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f25">
+<title>零点巡夜 · 月蚀之章</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="vigil.css"></head>
+<body>
+<canvas id="screen" aria-label="夜巡战场"></canvas>
+<main id="home">
+ <header>
+  <a class="brand" href="../" title="返回夜航游戏厅" style="color:inherit;text-decoration:none"><svg id="badge" viewBox="0 0 40 40"><path d="M28 4C4 7 10 39 32 28C24 41 3 35 3 19C3 9 14 0 28 4Z"/><path d="M26 4Q27 15 37 16Q27 17 26 29Q25 17 16 16Q25 15 26 4Z"/></svg>游戏厅 <i></i><span>NIGHT ARCADE</span></a>
+  <div class="tools"><button class="audio" title="音效"></button><button id="records" title="战绩"></button><button id="help" title="玩法"></button></div>
+ </header>
+ <section id="splash">
+  <div class="stamp"><i></i> 月蚀之章</div>
+  <h1>零点<span>巡夜</span></h1>
+  <div class="eng">MIDNIGHT PATROL <b></b></div>
+ </section>
+ <section id="dossier">
+  <div id="sheet">
+   <div id="cover"><canvas id="portrait" width="1050" height="590"></canvas><div id="no"></div><div id="identity"><b id="who"></b><span id="type"></span></div></div>
+   <div id="details">
+    <div id="list"></div>
+    <div id="ability"></div>
+    <div id="modes"><button>苦修</button><button>绝望</button></div>
+    <div id="actions"><button class="main" id="start"></button><button class="alt" id="resume" hidden>继续</button></div>
+   </div>
+  </div>
+ </section>
+ <div id="foot"><b>W A S D</b> 移动 <b>空格</b> 冲刺 <b>E</b> 绝技 <span>自动攻击</span></div>
+</main>
+<section id="play" hidden>
+ <div id="hud">
+  <div id="vitals">
+   <img id="face" alt="">
+   <div><div class="row"><strong id="codename"></strong><b id="level"></b></div><div id="life" class="meter"><i></i><span></span></div><div class="meter" id="xp"><i></i></div></div>
+  </div>
+  <div id="round"><div id="chapter"></div><b id="timer"></b></div>
+  <div id="controls"><div id="counter"></div><button class="audio"></button><button id="pause" title="暂停"></button></div>
+ </div>
+ <div id="bossbar" hidden><b></b><div class="meter"><i></i></div></div>
+ <div id="mission"></div>
+ <div id="mates"></div>
+ <div id="cast"><button id="dash"><span></span><b>冲刺</b><small>SPACE</small></button><button id="super"><span></span><b>绝技</b><small>E</small></button></div>
+ <div id="pad"><i></i></div>
+ <div id="cutin"><img alt=""><b></b></div>
+ <div id="message" role="status"></div>
+</section>
+<dialog id="dialog"></dialog>
+<script src="art.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+<script src="score.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body></html>
