@@ -1,9 +1,5 @@
 let vw=0,vh=0,last=0,prevMode='',displayTime=0;
 const plates={},portraits=[],atlas={};
-function loadSheet(n){
- let im=new Image();plates[n]=im;im.src=typeof embedded==='undefined'?'art/'+n+'.webp':embedded[n+'.png'];
- return im.decode()
-}
 function resize(){
  const w=innerWidth,h=innerHeight,s=state==='home'?1:Math.max(Math.min(w/276,h/340),w/705,h/600);
  vw=w/s;vh=h/s;

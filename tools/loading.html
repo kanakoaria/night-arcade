@@ -1,0 +1,17 @@
+<div id="boot" role="status" aria-live="polite">
+ <div><span aria-hidden="true">✦</span><p id="bootText">正在准备游戏…</p>
+ <a id="retryBoot" href="" hidden>重新加载</a><noscript>请在启用 JavaScript 的浏览器里打开游戏。</noscript></div>
+</div>
+<style>
+#boot{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 35%,#1a2d3f,#080e17 75%);color:#efdbb5;font:16px/1.7 "Microsoft YaHei",sans-serif}
+#boot>div{max-width:min(360px,85vw)}#boot span{font-size:34px}#boot p{letter-spacing:2px;margin:12px 0}#boot a{color:#ffdf9f;border-bottom:1px solid}
+</style>
+<script>
+(function(){
+ var panel=document.getElementById('boot'),line=document.getElementById('bootText'),retry=document.getElementById('retryBoot');
+ function problem(message){line.textContent=message;retry.hidden=false;retry.href='?reload='+Date.now()}
+ var timer=setTimeout(function(){problem('下载较慢，可以继续等待或重试。')},12000);
+ window.bootFailed=function(error){clearTimeout(timer);console.error(error);problem('启动失败，请重试或用系统浏览器打开。')};
+ window.bootDone=function(){clearTimeout(timer);panel.remove()};
+})();
+</script>

@@ -155,13 +155,13 @@ function records(){
 }
 $('pause').onclick=pause;$('controls').lastElementChild.innerHTML=ico('pause');$('counter').innerHTML=ico('skull')+'<b>0</b>';
 $('records').innerHTML=ico('cup')+'<span>战绩</span>';$('records').onclick=records;$('help').innerHTML=ico('help')+'<span>玩法</span>';$('help').onclick=help;
-$('list').innerHTML=agents.map(h=>'<button class="por" title="'+h.name+'"><img src="'+h.src+'" alt="'+h.name+'"></button>').join('');
+$('list').innerHTML=agents.map(h=>'<button class="por" title="'+h.name+'"><img alt="'+h.name+'"></button>').join('');
 all('.por').forEach((b,i)=>b.onclick=()=>{sfx('click');setHero(i)});
 all('#modes button').forEach((b,i)=>b.onclick=()=>{hard=!!i;write('hard',hard);modeUI();sfx('click')});
 $('start').onclick=()=>{sfx('click');if(!save)fresh();else{const cancel=()=>dialog.close();show('NEW PATROL','重新开始？','<p>这会覆盖 '+agents[save.hero].name+' 在第 '+(save.stage+1)+' 关的进度，已记录的战绩会保留。</p>',[['取消',cancel],['开始巡夜',fresh]],cancel)}};
 $('resume').onclick=()=>{sfx('click');G=JSON.parse(JSON.stringify(save));active=G.hero;hard=G.hard;setHero(active);beginStage()};
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('boot')||e.altKey||e.ctrlKey||e.metaKey)return;
  let k=e.code;
  if(dialog.open){if(!e.repeat&&/^Digit[1-3]$/.test(k))choose(+k.slice(-1)-1);return}
  if(state==='home'){
@@ -177,8 +177,24 @@ window.addEventListener('keyup',e=>pressed.delete(e.code));
 window.addEventListener('blur',()=>{clearInput();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',()=>{resize();displayTime=0});
-$('start').disabled=true;$('start').textContent='唤醒圣域…';$('list').style.pointerEvents='none';
-Promise.all(['abbey','souls','floor','foes'].map(loadSheet)).then(()=>{
- setupArt();all('.por').forEach((b,i)=>b.querySelector('img').src=agents[i].src);
- logo();soundUI();home();$('list').style.pointerEvents='';$('start').disabled=false;requestAnimationFrame(loop)
-}).catch(e=>{console.error(e);$('start').textContent='素材未载入，请刷新'})
+
+function updatePortraits(){
+ setupArt();
+ all('.por').forEach((b,i)=>b.querySelector('img').src=agents[i].src)
+}
+async function initPatrol(){
+ $('start').disabled=true;
+ await loadStarterArt(plates);
+ updatePortraits();
+ logo();soundUI();home();$('start').disabled=false;
+ requestAnimationFrame(loop);bootDone();
+ upgradeArt(plates,name=>{
+  if(name==='abbey')displayTime=0;
+  if(name==='souls'){
+   updatePortraits();
+   if(state==='home')setHero(active);
+   else if(G)$('face').src=agents[G.hero].src
+  }
+ })
+}
+initPatrol().catch(bootFailed)

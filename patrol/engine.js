@@ -87,7 +87,7 @@ function damage(e,d,c,crit=true){
  if(big||e.kind===5||G.foes.length<22){
  const recent=G.texts.find(f=>f.mob===e.id&&f.life>.21);
  if(recent){recent.s+=v;recent.c=big?lime:recent.c}
- else{popup(e,v,big?lime:white);const label=G.texts.at(-1);label.mob=e.id;label.y=e.y-e.r-9}
+ else{popup(e,v,big?lime:white);const label=G.texts[G.texts.length-1];label.mob=e.id;label.y=e.y-e.r-9}
  }
  spray(e,c,2,.62);sfx(big?'crit':'hit',e);
  if(e.hp>0)return;

@@ -140,16 +140,20 @@ function frame(now){
  if(!dlg.open||mode==='story'||mode==='death'||mode==='epilogue')draw(now*.001);
  requestAnimationFrame(frame)
 }
-async function init(){
- await Promise.all(['tide','reef','kiln','eclipse','foes','souls','ilan','ilanAct'].map(async n=>{
- let i=new Image();i.src=typeof bundled==='undefined'?'art/'+n+'.webp':bundled[n+'.png'];await i.decode();A[n]=i
- }));
+function updateFaces(){
+ faces.length=0;
  for(let [x,y] of [[253,87],[777,80],[1284,80],[306,579],[754,581],[1296,590]]){
  let canvas=document.createElement('canvas');canvas.width=canvas.height=150;
  canvas.getContext('2d').drawImage(A.souls,x-86,y-68,172,172,0,0,150,150);
  let f=new Image();f.src=canvas.toDataURL();faces.push(f)
  }
- loaded=true;$('new').textContent='新的旅程';$('new').disabled=false;
- fit();window.addEventListener('resize',fit);home();requestAnimationFrame(frame)
 }
-init().catch(e=>{$('new').textContent='加载失败，请刷新';console.error(e)})
+async function init(){
+ await loadStarterArt(A);
+ updateFaces();
+ loaded=true;$('new').textContent='新的旅程';$('new').disabled=false;
+ fit();window.addEventListener('resize',fit);home();requestAnimationFrame(frame);
+ bootDone();
+ upgradeArt(A,name=>{if(name==='souls')updateFaces()})
+}
+init().catch(bootFailed)
