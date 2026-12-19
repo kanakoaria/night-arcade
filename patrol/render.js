@@ -3,7 +3,7 @@ const plates={},portraits=[],atlas={};
 function resize(){
  const w=innerWidth,h=innerHeight,s=state==='home'?1:Math.max(Math.min(w/276,h/340),w/705,h/600);
  vw=w/s;vh=h/s;
- const d=Math.min(1.65,devicePixelRatio||1,2304/w,2000/h);
+ const d=Math.min(1.65,devicePixelRatio||1,2304/w,2000/h,Math.sqrt(drawCap/(w*h)));
  screen.width=Math.round(w*d);screen.height=Math.round(h*d);
  ctx.setTransform(screen.width/vw,0,0,screen.height/vh,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
 }
@@ -19,10 +19,23 @@ function homeArt(t){
  g.fillStyle=j%3?'#fce6bc':'white';g.beginPath();g.ellipse(0,0,1+j%5,1.2,0,0,tau);g.fill();g.restore()
  }
 }
+// Render frequently reused character tiles once at their actual on-screen resolution.
+const spriteCache=new WeakMap();
 function sprite(n,id,x,y,h,flip=1,opacity=1){
  const g=ctx,s=atlas[n][id];const [u,v,w,H]=s,a=w/H*h;
  g.save();g.translate(x,y);g.scale(flip,1);g.globalAlpha=opacity;
- g.drawImage(plates[n],u,v,w,H,-a/2,-h/2,a,h);g.restore()
+ const source=plates[n],size=Math.min(H,Math.ceil(h*screen.height/vh)),key=id+':'+size;
+ let tiles=spriteCache.get(source);
+ if(!tiles){tiles=new Map();spriteCache.set(source,tiles)}
+ let tile=tiles.get(key);
+ if(!tile){
+  const layer=surface(Math.max(1,Math.round(w*size/H)),Math.max(1,size));
+  layer.imageSmoothingQuality='high';tile=layer.canvas;
+  layer.drawImage(source,u,v,w,H,0,0,tile.width,tile.height);
+  if(tiles.size>=40)tiles.clear();
+  tiles.set(key,tile)
+ }
+ g.drawImage(tile,-a/2,-h/2,a,h);g.restore()
 }
 function setupArt(){
  atlas.souls=agents.map((a,i)=>[i%3*512,Math.floor(i/3)*512,512,512]);
@@ -130,6 +143,7 @@ for(let a of G.hazards){
  line(g,e.x,e.y,v.x,v.y,'#ff28574a',e.r*2);line(g,e.x,e.y,v.x,v.y,'#ff7086',1.5)
  }
  for(let item of G.items){
+ if(Math.abs(item.x-cam.x)>vw/2+16||Math.abs(item.y-cam.y)>vh/2+16)continue;
  let x=item.x,y=item.y+Math.sin(t*4+item.x)*1.3;
  if(item.u<0){light(g,x,y,11,'#ff445e87');dot(g,x,y,5,'#be3045');ring(g,x,y,5,lime,.7);line(g,x-3,y,x+3,y,white);line(g,x,y-3,x,y+3,white)}
  else{let c=item.u>1?lime:mint;light(g,x,y,6,c+'83');spark(g,x,y,item.u>1?3.7:2.3,c);dot(g,x,y,.66,white)}
@@ -164,10 +178,10 @@ for(let a of G.hazards){
  }
  if(G.shield||G.inv>.4)ring(g,p.x,p.y,19+Math.sin(t*4),G.shield?mint:lime,1.5);
  const cy=p.y-32+Math.sin(t*5);pixline(g,p.x-3,cy-3,p.x,cy,lime,2);pixline(g,p.x,cy,p.x+3,cy-3,lime,2);
- for(let b of G.bad){light(g,b.x,b.y,9,'#f5466899');dot(g,b.x,b.y,b.r+1,'#ff2958');dot(g,b.x,b.y,b.r-1,'#ffe2ae')}
+ for(let b of G.bad){if(Math.abs(b.x-cam.x)>vw/2+12||Math.abs(b.y-cam.y)>vh/2+12)continue;light(g,b.x,b.y,9,'#f5466899');dot(g,b.x,b.y,b.r+1,'#ff2958');dot(g,b.x,b.y,b.r-1,'#ffe2ae')}
  for(let b of G.texts){g.globalAlpha=clamp(b.life*4,0,1);text(g,b.s,b.x+1,b.y+1,9,ink);text(g,b.s,b.x,b.y,9,b.c);g.globalAlpha=1}
  if(G.boss&&G.boss.hp>0)pointArrow(G.boss,'BOSS',pink);
- g.restore();rain(g,t,vw*.065);
+ g.restore();rain(g,t,vw*(drawCap<Infinity?.028:.065));
  if(G.border>0&&(p.x<G.border||p.x>WW-G.border||p.y<G.border||p.y>HH-G.border)){
   const a=dir(p,{x:WW/2,y:HH/2});
   g.save();g.translate(vw/2+p.x-cam.x,vh/2+p.y-cam.y);g.rotate(a);g.translate(30,0);
@@ -178,12 +192,14 @@ for(let a of G.hazards){
  if(G.freeze>0)rect(g,0,0,vw,vh,'#4cafff25')
  }
 }
+let lastHUD=0;
 function loop(time){
+ if(state==='live'&&prevMode==='live')adjustDrawing(time-last,resize,screen);
  let dt=Math.min(.069,Math.max(0,(time-last)*.001));last=time;
  if(state==='home'){if(!reduced||prevMode!=='home'||displayTime===0){displayTime+=dt;homeArt(displayTime)}}
  else if(state==='live'){
  acc+=dt;while(acc>=step&&state==='live'){acc-=step;tick(step)}
- playArt(dt);if(state==='live')updateHUD()
+ playArt(dt);if(state==='live'&&time-lastHUD>=33){updateHUD();lastHUD=time}
  }else if(prevMode!==state)playArt(0);
  prevMode=state;requestAnimationFrame(loop)
 }

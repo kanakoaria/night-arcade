@@ -154,7 +154,7 @@ function persist(){try{localStorage.setItem('orbit.six.1',JSON.stringify(prefs))
 let index=location.hash==='#kotonoha'?songs.length-1:(songs[prefs.song]?prefs.song:0),diff=prefs.level,state='menu',audio,master,src,preview=false,token=0,previewAt,run,origin,frozen,modal='',lastDraw=0;
 const levels=['简单','普通','困难'],colors=['#76f3dc','#c4acff','#ff91b6'],keyNames=['D','F','J','K'],inputs=new Map();
 const recordKey=()=>index+'-'+diff,record=()=>prefs.records[recordKey()]||{score:0,grade:'',combo:0};
-songs.forEach(s=>{s.image=new Image();s.image.src=s.art});
+songs.forEach(s=>{s.image=new Image();s.thumb=s.art.endsWith('.webp')?s.art.replace('assets/','../media/mini-'):s.art});
 function vol(){if(master)master.gain.setTargetAtTime(prefs.muted?0:prefs.volume/100,audio.currentTime,.018);
 $('sound').innerHTML=icon('M3 9h4l5-4v14l-5-4H3Z '+(prefs.muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q6 7 0 14'));$('sound').setAttribute('aria-label',prefs.muted?'开启声音':'静音')}
 // iPhone/iPad 上网页的 Web Audio 默认跟着静音开关走，开了静音模式就完全没声音（iOS 版 Chrome 也一样）。
@@ -185,6 +185,7 @@ function pip(f=1000,d=.07,g=.06,t=0){
 function choose(i,d,animate=true){
  const change=i!==index;if(change)stop();index=prefs.song=i;diff=prefs.level=d;persist();const s=songs[i];
  document.documentElement.style.setProperty('--lc',colors[d]);document.documentElement.style.setProperty('--accent',s.tint);
+ if(!s.image.getAttribute('src'))s.image.src=s.art;
  $('cover').classList.toggle('special',!!s.forest);$('art').src=$('fog').src=s.art;$('art').alt=s.name;$('title').textContent=s.title;$('genre').textContent=s.genre;$('credit').textContent=s.name+'   ·   '+s.bpm+' BPM';
  $('index').textContent='TRACK '+pad(i+1)+(s.forest?'  /  SPECIAL':'');$('duration').textContent='时长  '+clock(Math.round(s.sec));$('count').textContent=s.charts[d].length;
  $('best').textContent=(record().grade||'')+' '+fmt(record().score);
@@ -192,7 +193,7 @@ function choose(i,d,animate=true){
  document.querySelectorAll('.mode button').forEach((b,j)=>{b.classList.toggle('active',j===d);b.setAttribute('aria-pressed',j===d);b.onclick=()=>choose(index,j)});
  document.querySelectorAll('.song').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j);b.querySelector('.snum').innerHTML=i===j?'<span class="eq"><i></i><i></i><i></i></span>':pad(j+1);b.querySelector('.level').textContent=songs[j].lv[d];const r=prefs.records[j+'-'+d];b.querySelector('.artist').textContent=songs[j].name+(r?'  ·  '+r.grade+' '+fmt(r.score):'')})
 }
-songs.forEach((s,j)=>{const b=document.createElement('button');b.className='song';if(s.forest)b.classList.add('bonus');b.innerHTML='<span class="snum"></span><img class="thumb" alt=""><div><strong>'+s.title+'</strong><small class="artist"></small></div><div class="bpm">'+s.bpm+'<small>BPM</small></div><span class="level"></span>';b.querySelector('img').src=s.art;b.onclick=()=>{const play=preview&&index!==j;choose(j,diff);if(play)listen()};$('ranklist').append(b)});
+songs.forEach((s,j)=>{const b=document.createElement('button');b.className='song';if(s.forest)b.classList.add('bonus');b.innerHTML='<span class="snum"></span><img class="thumb" alt=""><div><strong>'+s.title+'</strong><small class="artist"></small></div><div class="bpm">'+s.bpm+'<small>BPM</small></div><span class="level"></span>';b.querySelector('img').src=s.thumb;b.onclick=()=>{const play=preview&&index!==j;choose(j,diff);if(play)listen()};$('ranklist').append(b)});
 function error(e){document.body.classList.remove('inGame');stop();$('start').disabled=false;$('start').firstChild.nodeValue='开始演奏 ';state='menu';$('play').hidden=true;$('menu').hidden=false;showBox('error','<h2>声音未能启动</h2><p>请检查网络连接并允许浏览器播放声音，再重新尝试。</p><button class="primary" id="ok">返回</button>');$('ok').onclick=closeBox;console.error(e)}
 async function listen(){
  if(preview){stop();return}

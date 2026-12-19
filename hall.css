@@ -8,9 +8,9 @@ h1{font:600 22px/1.15 var(--serif);letter-spacing:3px}h1 small{display:block;fon
 #share{background:#ffffff06;border:1px solid #eddbaf52;padding:10px 17px;border-radius:32px;font-size:14px;gap:9px}
 #share:hover,.duo:hover{background:#ffffff17}
 .feature,article{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;border:1px solid var(--border);box-shadow:0 9px 35px #0002;transition:.25s}
-.feature{display:block;background:#173343 url('tide/art/tide.webp') 50% 38%/cover;min-height:360px;padding:45px 5%;border-color:#e4cf9b60}
+.feature{display:block;background:#173343 url('media/coast.webp') 50% 38%/cover;min-height:360px;padding:45px 5%;border-color:#e4cf9b60}
 .feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041221f2,#0418239c 36%,transparent 76%),linear-gradient(0deg,#0613239c,transparent 60%);z-index:-2}
-.ilan{position:absolute;bottom:0;right:13%;height:92%;aspect-ratio:420/444;background:url('tide/art/ilanAct.webp') left top/422.38% 200% no-repeat;z-index:-1;filter:drop-shadow(0 10px 14px #031521aa);transition:transform .6s}
+.ilan{position:absolute;bottom:0;right:13%;height:92%;aspect-ratio:420/444;background:url('media/keeper.webp') left top/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 10px 14px #031521aa);transition:transform .6s}
 .feature:hover .ilan{transform:translateX(6px)}
 .feature small,article small{font-weight:600;letter-spacing:2px;font-size:13px}
 .feature h2{font:600 clamp(46px,6vw,72px)/1.25 var(--serif);margin:12px 0;letter-spacing:.08em;text-shadow:0 3px 17px #04102060}
@@ -23,14 +23,14 @@ article{background:#111a29;--accent:#eac996}article>a:first-child{display:block;
 article:hover,.feature:hover{border-color:var(--accent,var(--gold));transform:translateY(-2px)}
 .art{position:relative;overflow:hidden;aspect-ratio:2.77;background-size:cover;background-position:center}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111a29,transparent 22%);pointer-events:none}
-.patrol .art{background-image:linear-gradient(0deg,#110d2b7d,#05052729),url('patrol/art/abbey.webp')}
-.patrol i{position:absolute;left:50%;top:-5%;width:46%;aspect-ratio:1;background:url('patrol/art/souls.webp') 0 0/300% 200%;filter:drop-shadow(0 0 14px #29193f9e);transform:translateX(-50%);z-index:1}
+.patrol .art{background-image:linear-gradient(0deg,#110d2b7d,#05052729),url('media/abbey.webp')}
+.patrol i{position:absolute;left:50%;top:-5%;width:46%;aspect-ratio:1;background:url('media/team.webp') 0 0/300% 200%;filter:drop-shadow(0 0 14px #29193f9e);transform:translateX(-50%);z-index:1}
 .patrol i:first-child,.patrol i:last-child{width:39%;top:8%;left:22%;background-position:100% 0;z-index:0}
 .patrol i:last-child{left:78%;background-position:100% 100%}
-.astra{--accent:#9ed6ff}.astra .art{background-image:url('astra/battle.jpg');background-position:50% 22%;background-size:103%}
+.astra{--accent:#9ed6ff}.astra .art{background-image:url('media/fleet.webp');background-position:50% 22%;background-size:103%}
 .pulse{--accent:#d1b6ff}.cast{display:flex;gap:3px;transform:skew(-10deg);position:absolute;inset:0 -7%}
 .cast i{overflow:hidden;flex:1;position:relative}.cast img{position:absolute;transform:skew(10deg);width:190%;height:100%;object-fit:cover;left:-45%;object-position:center 37%}.cast i:first-child img{left:-18%}.cast i:last-child img{left:-69%}
-.fog{--accent:#a5e9d6}.fog .art{background-image:url('harbor.png')}
+.fog{--accent:#a5e9d6}.fog .art{background-image:url('media/harbor.webp')}
 .info{padding:12px 25px 24px}article small,article b,.duo{color:var(--accent)}
 h3{font:600 28px var(--serif);letter-spacing:1px;margin:7px 0}h3 span{font-size:20px}
 .info p{color:#b9c5d6;font-size:14px;margin:8px 0 22px}

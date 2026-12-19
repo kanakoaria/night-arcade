@@ -18,5 +18,16 @@ function pixline(g,x,y,X,Y,c,w=1){line(g,x,y,X,Y,c,w)}
 function spark(g,x,y,r,c){g.beginPath();g.moveTo(x,y-r*1.34);g.quadraticCurveTo(x+.12*r,y-.16*r,x+r,y);g.quadraticCurveTo(x+.12*r,y+.14*r,x,y+r*1.34);g.quadraticCurveTo(x-.12*r,y+.16*r,x-r,y);g.quadraticCurveTo(x-.12*r,y-.12*r,x,y-r*1.34);g.fillStyle=c;g.fill()}
 function logo(){}
 function ring(g,x,y,r,c,w=1,a=0,b=tau){g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
-function light(g,x,y,r,c){let q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+const tinyLights=new Map();
+function light(g,x,y,r,c){
+ if(r<=32){
+  if(!tinyLights.has(c)){
+   const tile=surface(96,96),glow=tile.createRadialGradient(48,48,0,48,48,48);
+   glow.addColorStop(0,c);glow.addColorStop(1,c.slice(0,7)+'00');
+   tile.fillStyle=glow;tile.fillRect(0,0,96,96);tinyLights.set(c,tile.canvas)
+  }
+  g.drawImage(tinyLights.get(c),x-r,y-r,2*r,2*r);return
+ }
+ const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)
+}
 function text(g,s,x,y,z,c,f='monospace',a='center'){g.font='bold '+z+'px '+f;g.fillStyle=c;g.textAlign=a;g.textBaseline='middle';g.fillText(s,Math.round(x),Math.round(y))}

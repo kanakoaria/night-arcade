@@ -31,7 +31,7 @@ const heroes=[
  ['GPT','#a4f5dc','heal','修复','云端庇护','击破后修复星舰','本次只要击破敌人，就能在回合结束时修复 1 点耐久。',48],
  ['Kimi','#bccaff','ice','冻结','弦月凝霜','命中使敌人停留','被命中的敌人本回合停止前进，包括首领。',51],
  ['Grok','#ff9eaf','bolt','强攻','王冠裁决','首击造成双倍伤害','每枚星弹首次撞击造成双倍伤害，擅长击破重甲和首领。',48]
-].map(([name,c,i,role,title,short,desc,pos])=>({name,c,i,role,title,short,desc,pos,src:'../pulse-six/assets/'+name+'.webp'}));
+].map(([name,c,i,role,title,short,desc,pos])=>({name,c,i,role,title,short,desc,pos,src:'../media/'+name+'.webp'}));
 const mods=[
  ['split','增幅弹仓','每次出击多发射 1 枚星弹。'],
  ['repeat','引力回环','每枚弹的反弹次数上限增加 4 次。'],

@@ -345,6 +345,24 @@ dialog .audioHint{font-size:13px;color:#b6c6d2;line-height:1.6;margin:0}
 </script>
 
 <script>
+// Only change the drawing buffer. The simulation and pointer coordinates use logical units.
+let drawCap=Infinity;
+let frameCost=0,windowFrames=0,slowWindows=0;
+function adjustDrawing(elapsed,rescale,canvas){
+ if(document.hidden||elapsed<=0||elapsed>240)return;
+ frameCost+=elapsed;
+ if(++windowFrames<45)return;
+ const mean=frameCost/windowFrames;
+ frameCost=windowFrames=0;
+ slowWindows=mean>25?slowWindows+1:0;
+ if(slowWindows>=2&&drawCap>550000){
+  const pixels=canvas.width*canvas.height;
+  drawCap=Math.max(550000,Math.min(drawCap===Infinity?1650000:1050000,Math.floor(pixels*.72)));
+  if(drawCap>=pixels)drawCap=550000;
+  slowWindows=0;
+  rescale();
+ }
+}
 // Atlas coordinates stay in native pixels so game physics and crops are unchanged.
 function loadBitmap(src,ms){
  return new Promise((resolve,reject)=>{
@@ -377,16 +395,22 @@ function upgradeArt(target,changed){
   if(busy.has(name)||!todo.has(name))return;
   busy.add(name);
   try{
-   const full=await loadBitmap('art/'+name+'.webp',18000);
+   const full=await loadBitmap('../media/hd-'+name+'.webp',18000);
    const [width,height]=starterArt[name];
-   if(full.naturalWidth!==width||full.naturalHeight!==height)return;
-   target[name]=full;todo.delete(name);changed(name)
+   if(Math.abs(full.width/full.height-width/height)>.01)return;
+   if(['souls','foes','ilan','ilanAct'].includes(name)){
+    // Preserve atlas coordinates for animations and portraits.
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const g=canvas.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(full,0,0,width,height);
+    target[name]=canvas
+   }else target[name]=full;
+   todo.delete(name);changed(name)
   }catch{
    // The embedded canvas remains usable even if a request stalls or fails.
   }finally{busy.delete(name)}
  }
  function run(){for(const name of todo)upgrade(name)}
- if(navigator.connection?.saveData)return;
+ if(navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType))return;
  window.addEventListener('online',run);
  setTimeout(run,40);
  setTimeout(run,24000)
@@ -415,7 +439,18 @@ function pixline(g,x,y,X,Y,c,w=1){line(g,x,y,X,Y,c,w)}
 function spark(g,x,y,r,c){g.beginPath();g.moveTo(x,y-r*1.34);g.quadraticCurveTo(x+.12*r,y-.16*r,x+r,y);g.quadraticCurveTo(x+.12*r,y+.14*r,x,y+r*1.34);g.quadraticCurveTo(x-.12*r,y+.16*r,x-r,y);g.quadraticCurveTo(x-.12*r,y-.12*r,x,y-r*1.34);g.fillStyle=c;g.fill()}
 function logo(){}
 function ring(g,x,y,r,c,w=1,a=0,b=tau){g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
-function light(g,x,y,r,c){let q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+const tinyLights=new Map();
+function light(g,x,y,r,c){
+ if(r<=32){
+  if(!tinyLights.has(c)){
+   const tile=surface(96,96),glow=tile.createRadialGradient(48,48,0,48,48,48);
+   glow.addColorStop(0,c);glow.addColorStop(1,c.slice(0,7)+'00');
+   tile.fillStyle=glow;tile.fillRect(0,0,96,96);tinyLights.set(c,tile.canvas)
+  }
+  g.drawImage(tinyLights.get(c),x-r,y-r,2*r,2*r);return
+ }
+ const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)
+}
 function text(g,s,x,y,z,c,f='monospace',a='center'){g.font='bold '+z+'px '+f;g.fillStyle=c;g.textAlign=a;g.textBaseline='middle';g.fillText(s,Math.round(x),Math.round(y))}
 
 </script>
@@ -798,7 +833,7 @@ const plates={},portraits=[],atlas={};
 function resize(){
  const w=innerWidth,h=innerHeight,s=state==='home'?1:Math.max(Math.min(w/276,h/340),w/705,h/600);
  vw=w/s;vh=h/s;
- const d=Math.min(1.65,devicePixelRatio||1,2304/w,2000/h);
+ const d=Math.min(1.65,devicePixelRatio||1,2304/w,2000/h,Math.sqrt(drawCap/(w*h)));
  screen.width=Math.round(w*d);screen.height=Math.round(h*d);
  ctx.setTransform(screen.width/vw,0,0,screen.height/vh,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
 }
@@ -814,10 +849,23 @@ function homeArt(t){
  g.fillStyle=j%3?'#fce6bc':'white';g.beginPath();g.ellipse(0,0,1+j%5,1.2,0,0,tau);g.fill();g.restore()
  }
 }
+// Render frequently reused character tiles once at their actual on-screen resolution.
+const spriteCache=new WeakMap();
 function sprite(n,id,x,y,h,flip=1,opacity=1){
  const g=ctx,s=atlas[n][id];const [u,v,w,H]=s,a=w/H*h;
  g.save();g.translate(x,y);g.scale(flip,1);g.globalAlpha=opacity;
- g.drawImage(plates[n],u,v,w,H,-a/2,-h/2,a,h);g.restore()
+ const source=plates[n],size=Math.min(H,Math.ceil(h*screen.height/vh)),key=id+':'+size;
+ let tiles=spriteCache.get(source);
+ if(!tiles){tiles=new Map();spriteCache.set(source,tiles)}
+ let tile=tiles.get(key);
+ if(!tile){
+  const layer=surface(Math.max(1,Math.round(w*size/H)),Math.max(1,size));
+  layer.imageSmoothingQuality='high';tile=layer.canvas;
+  layer.drawImage(source,u,v,w,H,0,0,tile.width,tile.height);
+  if(tiles.size>=40)tiles.clear();
+  tiles.set(key,tile)
+ }
+ g.drawImage(tile,-a/2,-h/2,a,h);g.restore()
 }
 function setupArt(){
  atlas.souls=agents.map((a,i)=>[i%3*512,Math.floor(i/3)*512,512,512]);
@@ -925,6 +973,7 @@ for(let a of G.hazards){
  line(g,e.x,e.y,v.x,v.y,'#ff28574a',e.r*2);line(g,e.x,e.y,v.x,v.y,'#ff7086',1.5)
  }
  for(let item of G.items){
+ if(Math.abs(item.x-cam.x)>vw/2+16||Math.abs(item.y-cam.y)>vh/2+16)continue;
  let x=item.x,y=item.y+Math.sin(t*4+item.x)*1.3;
  if(item.u<0){light(g,x,y,11,'#ff445e87');dot(g,x,y,5,'#be3045');ring(g,x,y,5,lime,.7);line(g,x-3,y,x+3,y,white);line(g,x,y-3,x,y+3,white)}
  else{let c=item.u>1?lime:mint;light(g,x,y,6,c+'83');spark(g,x,y,item.u>1?3.7:2.3,c);dot(g,x,y,.66,white)}
@@ -959,10 +1008,10 @@ for(let a of G.hazards){
  }
  if(G.shield||G.inv>.4)ring(g,p.x,p.y,19+Math.sin(t*4),G.shield?mint:lime,1.5);
  const cy=p.y-32+Math.sin(t*5);pixline(g,p.x-3,cy-3,p.x,cy,lime,2);pixline(g,p.x,cy,p.x+3,cy-3,lime,2);
- for(let b of G.bad){light(g,b.x,b.y,9,'#f5466899');dot(g,b.x,b.y,b.r+1,'#ff2958');dot(g,b.x,b.y,b.r-1,'#ffe2ae')}
+ for(let b of G.bad){if(Math.abs(b.x-cam.x)>vw/2+12||Math.abs(b.y-cam.y)>vh/2+12)continue;light(g,b.x,b.y,9,'#f5466899');dot(g,b.x,b.y,b.r+1,'#ff2958');dot(g,b.x,b.y,b.r-1,'#ffe2ae')}
  for(let b of G.texts){g.globalAlpha=clamp(b.life*4,0,1);text(g,b.s,b.x+1,b.y+1,9,ink);text(g,b.s,b.x,b.y,9,b.c);g.globalAlpha=1}
  if(G.boss&&G.boss.hp>0)pointArrow(G.boss,'BOSS',pink);
- g.restore();rain(g,t,vw*.065);
+ g.restore();rain(g,t,vw*(drawCap<Infinity?.028:.065));
  if(G.border>0&&(p.x<G.border||p.x>WW-G.border||p.y<G.border||p.y>HH-G.border)){
   const a=dir(p,{x:WW/2,y:HH/2});
   g.save();g.translate(vw/2+p.x-cam.x,vh/2+p.y-cam.y);g.rotate(a);g.translate(30,0);
@@ -973,12 +1022,14 @@ for(let a of G.hazards){
  if(G.freeze>0)rect(g,0,0,vw,vh,'#4cafff25')
  }
 }
+let lastHUD=0;
 function loop(time){
+ if(state==='live'&&prevMode==='live')adjustDrawing(time-last,resize,screen);
  let dt=Math.min(.069,Math.max(0,(time-last)*.001));last=time;
  if(state==='home'){if(!reduced||prevMode!=='home'||displayTime===0){displayTime+=dt;homeArt(displayTime)}}
  else if(state==='live'){
  acc+=dt;while(acc>=step&&state==='live'){acc-=step;tick(step)}
- playArt(dt);if(state==='live')updateHUD()
+ playArt(dt);if(state==='live'&&time-lastHUD>=33){updateHUD();lastHUD=time}
  }else if(prevMode!==state)playArt(0);
  prevMode=state;requestAnimationFrame(loop)
 }
@@ -1002,6 +1053,10 @@ const score={
 
 </script>
 <script>
+const effectRanges={"aid":[0,14732],"alarm":[14732,44152],"blast":[44152,51972],"bolt":[51972,58928],"cat":[58928,79708],"charge":[79708,90984],"clear":[90984,146756],"click":[146756,151120],"cloud":[151120,160668],"crit":[160668,167192],"cross":[167192,179332],"dash":[179332,189312],"flame":[189312,194540],"gem":[194540,200632],"guard":[200632,212340],"hit":[212340,217568],"hurt":[217568,226684],"ice":[226684,235800],"lance":[235800,242756],"laser":[242756,269584],"level":[269584,289500],"lose":[289500,319352],"mark":[319352,335380],"mist":[335380,360912],"parry":[360912,382556],"ready":[382556,415864],"rush":[415864,424116],"seal":[424116,466496],"shuffle":[466496,471724],"strike":[471724,483864],"ult0":[483864,503780],"ult1":[503780,523696],"ult2":[523696,543612],"ult3":[543612,566552],"ult4":[566552,586468],"ult5":[586468,606384],"xp":[606384,609020]};
+
+</script>
+<script>
 // Three independent buses. No music choice is stored: only the story state selects a cue.
 let ac,musicBus,fxBus,warningBus,duck,output,currentTrack=null,request=0,unlocked=false,audioOpen=false;
 const cache=new Map(),lastPlay={},assets=typeof embeddedAudio==='undefined'?null:embeddedAudio;
@@ -1020,6 +1075,11 @@ function trackName(){
  return (G.boss?'boss':'sector')+G.stage
 }
 const musicFile=name=>'m'+score[name][0]+'.mp3';
+let effectsRequest;
+function effectsData(){
+ if(!effectsRequest)effectsRequest=fetch('effects.bin').then(r=>{if(!r.ok)throw Error('effects');return r.arrayBuffer()}).catch(e=>{effectsRequest=null;throw e});
+ return effectsRequest
+}
 function decode(file){
  if(cache.has(file))return cache.get(file);
  const pending=(async()=>{
@@ -1028,6 +1088,10 @@ function decode(file){
    const binary=atob(assets[file]),bytes=new Uint8Array(binary.length);
    for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
    raw=bytes.buffer
+  }else if(file.endsWith('.wav')){
+   const [a,b]=effectRanges[file.slice(0,-4)];
+   const all=await effectsData();
+   raw=all.slice(a,b)
   }else{
    const res=await fetch('mix/'+file);if(!res.ok)throw Error(file);raw=await res.arrayBuffer()
   }
@@ -1049,8 +1113,10 @@ function enableAudio(){
    musicBus.gain.value=fxBus.gain.value=warningBus.gain.value=0;
    musicBus.connect(duck).connect(limiter);fxBus.connect(limiter);warningBus.connect(limiter);
    output.gain.value=.74;limiter.connect(output).connect(ac.destination);
-   unlocked=true;syncTrack();
-   for(let key of Object.keys(levels))decode(key+'.wav').catch(()=>{})
+   unlocked=true;mix();
+   // Avoid downloading the menu cue when the first tap immediately starts a run.
+   setTimeout(()=>{if(state==='home'&&!currentTrack)syncTrack()},360);
+   if(fxVol||warnVol)for(let key of Object.keys(levels))decode(key+'.wav').catch(()=>{})
   }catch{return}
  }
  if(ac&&ac.state!=='running')ac.resume().catch(()=>{})

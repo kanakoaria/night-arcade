@@ -128,12 +128,13 @@ document.addEventListener('visibilitychange',()=>{mixSfx();if(document.hidden){o
 window.addEventListener('keydown',soundStart,true);window.addEventListener('pointerdown',soundStart,true);
 function fit(){
  const d=Math.min(2,devicePixelRatio||1);
- const w=clamp(Math.floor(Math.max(innerWidth,innerHeight*W/H)*d),1152,2304);
+ const w=clamp(Math.floor(Math.max(innerWidth,innerHeight*W/H)*d),drawCap<Infinity?960:1152,Math.min(2304,Math.floor(Math.sqrt(drawCap*W/H))));
  C.canvas.width=w;C.canvas.height=Math.round(w*H/W);
  document.body.classList.toggle('mobile',navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches||innerWidth<900)
 }
 let last=0,acc=0;
 function frame(now){
+ if(mode==='play')adjustDrawing(now-last,fit,C.canvas);
  let dt=clamp((now-last)/1000,0,.055);last=now;
  if(mode==='play'){acc+=dt;while(acc>=fixed){step(fixed);acc-=fixed}}
  if((toastClock-=dt)<=0)$('toast').classList.remove('on');

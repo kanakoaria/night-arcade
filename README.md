@@ -21,7 +21,7 @@
 
 ## 开发与素材
 
-站点使用相对路径。可在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。《星轨弹射》复用 pulse-six/assets 下的角色插画，部署时请保留目录结构。
+站点使用相对路径。可在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。游戏厅封面和《星轨弹射》的立绘使用 media 目录下的网页图片。部署时请保留目录结构。
 
 本项目为非官方创作。角色插画依据提供的拟人参考图制作。部分碰撞与脚步声音使用 [Kenney Impact Sounds](https://kenney.nl/assets/impact-sounds) 的 CC0 采样。配乐节选来自 Aimer、EGOIST、ENDER LILIES OST、Mili 等，音游特别收录曲为未来古代楽団《忘れじの言の葉》（Instrumental）。雾港余生内的钢琴曲改编自埃里克·萨蒂《第一号格诺西安舞曲》。
 
@@ -30,3 +30,5 @@
 《零点巡夜》和《潮钟遗誓》在入口页中内嵌游戏逻辑、样式和轻量图片。高清图片和声音按需联网加载，图片下载失败时仍可开局。页面下载过慢时可点「重新加载」。
 
 修改这两款游戏的 JS、CSS、art 目录或 tools 下的 HTML 模板后，请在仓库根目录用 Node.js 和 sharp 0.35.6 运行 `node tools/pack-pages.cjs`，将生成的两个 index.html 一起提交。
+
+网页图片与音效包已随仓库提供。更换源素材时先用 Node.js、sharp 和 FFmpeg 运行 `node tools/web-assets.cjs`，再运行 `node tools/pack-pages.cjs`。两款动作游戏会在持续低帧率时自动降低画布分辨率，游戏逻辑使用固定时间步长。

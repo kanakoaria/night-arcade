@@ -16,6 +16,11 @@ function trackName(){
  return (G.boss?'boss':'sector')+G.stage
 }
 const musicFile=name=>'m'+score[name][0]+'.mp3';
+let effectsRequest;
+function effectsData(){
+ if(!effectsRequest)effectsRequest=fetch('effects.bin').then(r=>{if(!r.ok)throw Error('effects');return r.arrayBuffer()}).catch(e=>{effectsRequest=null;throw e});
+ return effectsRequest
+}
 function decode(file){
  if(cache.has(file))return cache.get(file);
  const pending=(async()=>{
@@ -24,6 +29,10 @@ function decode(file){
    const binary=atob(assets[file]),bytes=new Uint8Array(binary.length);
    for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
    raw=bytes.buffer
+  }else if(file.endsWith('.wav')){
+   const [a,b]=effectRanges[file.slice(0,-4)];
+   const all=await effectsData();
+   raw=all.slice(a,b)
   }else{
    const res=await fetch('mix/'+file);if(!res.ok)throw Error(file);raw=await res.arrayBuffer()
   }
@@ -45,8 +54,10 @@ function enableAudio(){
    musicBus.gain.value=fxBus.gain.value=warningBus.gain.value=0;
    musicBus.connect(duck).connect(limiter);fxBus.connect(limiter);warningBus.connect(limiter);
    output.gain.value=.74;limiter.connect(output).connect(ac.destination);
-   unlocked=true;syncTrack();
-   for(let key of Object.keys(levels))decode(key+'.wav').catch(()=>{})
+   unlocked=true;mix();
+   // Avoid downloading the menu cue when the first tap immediately starts a run.
+   setTimeout(()=>{if(state==='home'&&!currentTrack)syncTrack()},360);
+   if(fxVol||warnVol)for(let key of Object.keys(levels))decode(key+'.wav').catch(()=>{})
   }catch{return}
  }
  if(ac&&ac.state!=='running')ac.resume().catch(()=>{})
