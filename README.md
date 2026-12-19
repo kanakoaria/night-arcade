@@ -32,3 +32,9 @@
 修改这两款游戏的 JS、CSS、art 目录或 tools 下的 HTML 模板后，请在仓库根目录用 Node.js 和 sharp 0.35.6 运行 `node tools/pack-pages.cjs`，将生成的两个 index.html 一起提交。
 
 网页图片与音效包已随仓库提供。更换源素材时先用 Node.js、sharp 和 FFmpeg 运行 `node tools/web-assets.cjs`，再运行 `node tools/pack-pages.cjs`。两款动作游戏会在持续低帧率时自动降低画布分辨率，游戏逻辑使用固定时间步长。
+
+### 游戏厅入口
+
+首页包含五款游戏的启动代码和小图。点击卡片可在当前页进入，浏览器后退键返回大厅。原有独立页面继续可用。高清素材和配乐按需下载，《星律回响》演奏仍需联网加载选中的歌曲。
+
+首页模板为 `tools/hall.html`。修改游戏或大厅后，最后运行 `node tools/pack-hall.cjs` 重新生成根目录的 `index.html`。游戏页面和入口必须一起更新。

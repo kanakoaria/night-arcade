@@ -1,0 +1,22 @@
+<section id="stage" hidden>
+ <div id="waiting">
+  <div>
+   <span aria-hidden="true">✦</span>
+   <p role="status" id="hint"></p>
+   <button id="cancelLaunch">返回游戏厅</button>
+   <a id="direct" hidden>直接打开 ↗</a>
+  </div>
+ </div>
+</section>
+<style>
+.in-game{overflow:hidden}
+#stage[hidden],#waiting[hidden],#direct[hidden]{display:none}
+#stage,#waiting,#stage iframe{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#090e19;border:0}
+#stage{display:block;z-index:1000;isolation:isolate}
+#stage iframe{display:block}
+#waiting{display:grid;place-items:center;text-align:center;z-index:2;background:radial-gradient(ellipse at 50% 30%,#1d3044,#090e19 75%)}
+#waiting>div{width:min(90vw,440px)}
+#waiting span{color:var(--gold);font-size:34px}
+#hint{font-size:17px;color:var(--paper,#faf4e7);margin:14px auto 20px}
+#waiting button,#direct{border:1px solid #e5c49388;background:#090e1955;color:var(--gold);padding:9px 16px;border-radius:8px;margin:6px;font-size:14px}
+</style>
